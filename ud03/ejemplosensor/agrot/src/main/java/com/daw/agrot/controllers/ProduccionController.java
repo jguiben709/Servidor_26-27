@@ -50,7 +50,7 @@ public class ProduccionController {
     @PostMapping
     public String saveProduccion(@Valid Produccion produccion,
                                  BindingResult errors,
-                                 @RequestParam("parcelaId") Long parcelaId,
+                                 @RequestParam(value = "parcela", required = false) Long parcelaId,
                                  Model model) {
         if (errors.hasErrors() || parcelaId == null) {
             model.addAttribute("calidades", Calidad.values());

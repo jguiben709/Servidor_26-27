@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos/layout :: cabeza('Inicio')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor">
+    <section class="contenido">
+        <h1>Tu cuaderno de inmersiones</h1>
+        <p>Anota cada inmersión: dónde, cuándo, a qué profundidad y cuánto tiempo.
+            Cada buceador solo ve su propio cuaderno.</p>
+
+        <div sec:authorize="isAnonymous()" class="tarjeta">
+            <p>Para empezar, inicia sesión o crea una cuenta.</p>
+            <p>
+                <a th:href="@{/login}" class="boton">Iniciar sesión</a>
+                <a th:href="@{/registro}" class="boton boton-secundario">Crear cuenta</a>
+            </p>
+            <p class="ayuda">Usuarios de prueba: <code>ana / ana12345</code>, <code>luis / luis1234</code>,
+                <code>admin / admin1234</code></p>
+        </div>
+
+        <div sec:authorize="isAuthenticated()" class="tarjeta">
+            <p>Hola, <strong sec:authentication="principal.nombre">Nombre</strong>.
+                <a th:href="@{/inmersiones}">Ir a mis inmersiones</a></p>
+        </div>
+    </section>
+    <aside th:replace="~{fragmentos/layout :: lateral}"></aside>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeza(${inmersion.puntoBuceo})}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor">
+    <section class="contenido">
+        <p><a th:href="@{/inmersiones}">← Volver al cuaderno</a></p>
+        <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+
+        <article class="tarjeta" th:object="${inmersion}">
+            <h1 th:text="*{puntoBuceo}">Punto de buceo</h1>
+            <dl class="ficha">
+                <dt>Fecha</dt>
+                <dd th:text="*{#temporals.format(fecha, 'EEEE d ''de'' MMMM ''de'' yyyy')}">fecha</dd>
+                <dt>Profundidad máxima</dt>
+                <dd th:text="*{#numbers.formatDecimal(profundidadMaxima, 1, 1, 'COMMA')} + ' m'">0 m</dd>
+                <dt>Duración</dt>
+                <dd th:text="*{duracionMinutos} + ' minutos'">0 minutos</dd>
+                <dt>Notas</dt>
+                <dd th:text="*{#strings.isEmpty(notas)} ? '—' : *{notas}">notas</dd>
+            </dl>
+
+            <div class="acciones">
+                <a th:href="@{/inmersiones/{id}/editar(id=*{id})}" class="boton">Editar</a>
+                <!-- Borrar es un POST con token CSRF, nunca un enlace GET -->
+                <form th:action="@{/inmersiones/{id}/borrar(id=*{id})}" method="post" class="en-linea"
+                      onsubmit="return confirm('¿Seguro que quieres borrar esta inmersión?');">
+                    <button type="submit" class="boton boton-peligro">Borrar</button>
+                </form>
+            </div>
+        </article>
+    </section>
+    <aside th:replace="~{fragmentos/layout :: lateral}"></aside>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

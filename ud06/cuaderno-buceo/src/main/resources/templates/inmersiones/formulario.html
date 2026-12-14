@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeza('Inmersión')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor">
+    <section class="contenido">
+        <p><a th:href="@{/inmersiones}">← Volver al cuaderno</a></p>
+        <h1 th:text="${accion.endsWith('/nueva')} ? 'Nueva inmersión' : 'Editar inmersión'">Inmersión</h1>
+
+        <!-- El propietario no aparece en el formulario: lo pone el servidor a partir de la sesión -->
+        <form th:action="@{${accion}}" th:object="${form}" method="post" class="formulario tarjeta" novalidate>
+            <label for="fecha">Fecha</label>
+            <input type="date" th:field="*{fecha}" th:errorclass="campo-error">
+            <p class="error" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}">Error</p>
+
+            <label for="puntoBuceo">Punto de buceo</label>
+            <input type="text" th:field="*{puntoBuceo}" th:errorclass="campo-error" placeholder="Isleta del Moro">
+            <p class="error" th:if="${#fields.hasErrors('puntoBuceo')}" th:errors="*{puntoBuceo}">Error</p>
+
+            <div class="dos-columnas">
+                <div>
+                    <label for="profundidadMaxima">Profundidad máxima (m)</label>
+                    <input type="number" step="0.1" th:field="*{profundidadMaxima}" th:errorclass="campo-error">
+                    <p class="error" th:if="${#fields.hasErrors('profundidadMaxima')}" th:errors="*{profundidadMaxima}">Error</p>
+                </div>
+                <div>
+                    <label for="duracionMinutos">Duración (min)</label>
+                    <input type="number" th:field="*{duracionMinutos}" th:errorclass="campo-error">
+                    <p class="error" th:if="${#fields.hasErrors('duracionMinutos')}" th:errors="*{duracionMinutos}">Error</p>
+                </div>
+            </div>
+
+            <label for="notas">Notas</label>
+            <textarea th:field="*{notas}" rows="4" th:errorclass="campo-error"></textarea>
+            <p class="error" th:if="${#fields.hasErrors('notas')}" th:errors="*{notas}">Error</p>
+
+            <button type="submit" class="boton">Guardar</button>
+        </form>
+    </section>
+    <aside th:replace="~{fragmentos/layout :: lateral}"></aside>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

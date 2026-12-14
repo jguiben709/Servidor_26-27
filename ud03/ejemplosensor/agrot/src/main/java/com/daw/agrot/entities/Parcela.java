@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -38,10 +39,11 @@ public class Parcela {
     private TipoCultivo tipo;
 
     @OneToMany(mappedBy = "parcela", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Produccion> producciones;
+    private List<Produccion> producciones = new ArrayList<>();
+    ;
 
     @OneToMany(mappedBy = "parcela", cascade = CascadeType.ALL)
-    private List<ParcelaTrabajador> parcelasTrabajador;
+    private List<ParcelaTrabajador> parcelasTrabajador = new ArrayList<>();
 
     public void addProduccion(Produccion producccion) {
         producciones.add(producccion); //No hace la foreignkey

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeza('Administración')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor">
+    <section class="contenido">
+        <h1>Administración</h1>
+        <p class="ayuda">Solo accesible con ROLE_ADMIN. Prueba a entrar en <code>/admin</code> con
+            <code>ana</code>: recibirás un 403 (página de acceso denegado).</p>
+
+        <h2>Usuarios</h2>
+        <table class="tabla">
+            <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Alta</th><th>Inmersiones</th></tr></thead>
+            <tbody>
+            <!-- ResumenUsuario es un record: accedemos con sus métodos -->
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.username()}">usuario</td>
+                <td th:text="${u.nombre()}">nombre</td>
+                <td><span class="etiqueta" th:text="${u.rol()}">USER</span></td>
+                <td th:text="${#temporals.format(u.fechaAlta(), 'dd/MM/yyyy HH:mm')}">fecha</td>
+                <td th:text="${u.numInmersiones()}">0</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h2>Todas las inmersiones</h2>
+        <table class="tabla">
+            <thead><tr><th>Fecha</th><th>Buceador</th><th>Punto</th><th>Prof. máx.</th><th>Duración</th></tr></thead>
+            <tbody>
+            <tr th:each="i : ${inmersiones}">
+                <td th:text="${#temporals.format(i.fecha, 'dd/MM/yyyy')}">fecha</td>
+                <td th:text="${i.usuario.username}">usuario</td>
+                <td th:text="${i.puntoBuceo}">punto</td>
+                <td th:text="${#numbers.formatDecimal(i.profundidadMaxima, 1, 1, 'COMMA')} + ' m'">0 m</td>
+                <td th:text="${i.duracionMinutos} + ' min'">0 min</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

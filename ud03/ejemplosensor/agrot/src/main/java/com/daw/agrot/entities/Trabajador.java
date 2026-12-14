@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -33,6 +34,6 @@ public class Trabajador {
     private Double salario;
 
     @OneToMany(mappedBy = "trabajador", cascade = CascadeType.ALL)
-    private List<ParcelaTrabajador> parcelasTrabajador;
+    private List<ParcelaTrabajador> parcelasTrabajador = new ArrayList<>();
 
 }

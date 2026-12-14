@@ -11,6 +11,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import org.springframework.data.annotation.CreatedDate;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity(name = "sensors")
@@ -51,7 +52,8 @@ public class Sensor {
     private LocalDateTime actualizadoEn;
 
     @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Lectura> lecturas;
+    private List<Lectura> lecturas = new ArrayList<>();
+    ;
 
 
 }

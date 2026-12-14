@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos/layout :: cabeza('Acceso denegado')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor estrecho">
+    <section class="tarjeta">
+        <h1>403 · Acceso denegado</h1>
+        <p>Has iniciado sesión como <strong sec:authentication="name">usuario</strong>,
+            pero tu rol no permite entrar en esa página.</p>
+        <p class="ayuda">Autenticación = quién eres (401 si no lo sabemos).
+            Autorización = qué puedes hacer (403 si lo sabemos y no tienes permiso).</p>
+        <p><a th:href="@{/inmersiones}" class="boton">Volver a mis inmersiones</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

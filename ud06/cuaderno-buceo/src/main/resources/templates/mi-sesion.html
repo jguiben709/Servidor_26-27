@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos/layout :: cabeza('Mi sesión')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor">
+    <section class="contenido">
+        <h1>Mi sesión</h1>
+        <p>HTTP no tiene estado: cada petición llega sola. Lo que une tus peticiones es la cookie
+            <code>JSESSIONID</code>, que el navegador reenvía y con la que el servidor localiza tu
+            <code>HttpSession</code>.</p>
+
+        <div class="tarjeta">
+            <h2>La sesión HTTP</h2>
+            <dl class="ficha">
+                <dt>Id de sesión</dt><dd><code th:text="${idSesion}">id</code></dd>
+                <dt>Creada</dt><dd th:text="${#temporals.format(creada, 'dd/MM/yyyy HH:mm:ss')}">fecha</dd>
+                <dt>Último acceso</dt><dd th:text="${#temporals.format(ultimoAcceso, 'dd/MM/yyyy HH:mm:ss')}">fecha</dd>
+                <dt>Caduca tras</dt><dd th:text="${caducaTrasMinutos} + ' minutos de inactividad'">30</dd>
+                <dt>Visitas a esta página</dt><dd th:text="${visitas}">1</dd>
+            </dl>
+            <p class="ayuda">Recarga la página: el contador sube porque se guarda en la sesión con
+                <code>session.setAttribute("visitasMiSesion", …)</code>.</p>
+
+            <h3>Atributos guardados en la sesión</h3>
+            <ul><li th:each="a : ${atributos}"><code th:text="${a}">atributo</code></li></ul>
+            <p class="ayuda"><code>SPRING_SECURITY_CONTEXT</code> es el SecurityContext (quién eres).
+                El que empieza por <code>scopedTarget.</code> es el bean <code>@SessionScope</code> de vistas recientes.</p>
+        </div>
+
+        <div class="tarjeta">
+            <h2>El usuario autenticado (SecurityContext)</h2>
+            <dl class="ficha">
+                <dt>Usuario</dt><dd sec:authentication="name">usuario</dd>
+                <dt>Nombre</dt><dd sec:authentication="principal.nombre">nombre</dd>
+                <dt>Autoridades</dt><dd sec:authentication="principal.authorities">[ROLE_USER]</dd>
+                <dt>¿Es ADMIN?</dt>
+                <dd><span sec:authorize="hasRole('ADMIN')">Sí</span><span sec:authorize="!hasRole('ADMIN')">No</span></dd>
+            </dl>
+        </div>
+
+        <p class="ayuda">Experimento: anota el id de sesión, cierra sesión y vuelve a entrar. El id habrá
+            cambiado (protección contra fijación de sesión) y las "vistas recientemente" estarán vacías.</p>
+    </section>
+    <aside th:replace="~{fragmentos/layout :: lateral}"></aside>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

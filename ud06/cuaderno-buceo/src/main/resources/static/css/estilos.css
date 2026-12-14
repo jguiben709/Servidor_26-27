@@ -1,0 +1,114 @@
+:root {
+    --azul-profundo: #0b3954;
+    --azul: #087e8b;
+    --azul-claro: #e6f4f5;
+    --arena: #fdf8ef;
+    --texto: #1d2a33;
+    --gris: #5f6f7a;
+    --rojo: #b23a48;
+    --verde: #2e7d4f;
+    --borde: #d5e3e6;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--arena); min-height: 100vh; display: flex; flex-direction: column; }
+
+a { color: var(--azul); }
+
+code { background: var(--azul-claro); padding: 0 .3em; border-radius: 3px; font-size: .9em; }
+
+/* ---------- Cabecera común ---------- */
+.cabecera {
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    background: var(--azul-profundo); color: white; padding: .75rem 1.5rem;
+}
+.cabecera a { color: white; text-decoration: none; }
+.cabecera nav { display: flex; gap: 1rem; flex: 1; }
+.cabecera nav a:hover { text-decoration: underline; }
+.marca { font-weight: 700; font-size: 1.15rem; }
+.enlace-admin { color: #ffd27f !important; }
+.usuario { display: flex; align-items: center; gap: .75rem; }
+
+.etiqueta {
+    display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+    padding: .1em .5em; border-radius: 999px; background: var(--azul); color: white; margin-left: .3em;
+}
+
+/* ---------- Estructura ---------- */
+.contenedor {
+    flex: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 1.5rem;
+    display: grid; grid-template-columns: 1fr 260px; gap: 1.5rem; align-items: start;
+}
+.contenedor.estrecho { max-width: 480px; display: block; }
+.contenido { min-width: 0; }
+
+@media (max-width: 800px) {
+    .contenedor { grid-template-columns: 1fr; }
+}
+
+.tarjeta {
+    background: white; border: 1px solid var(--borde); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+}
+
+.lateral {
+    background: white; border: 1px solid var(--borde); border-left: 4px solid var(--azul);
+    border-radius: 8px; padding: 1rem 1.25rem;
+}
+.lateral h3 { margin-top: 0; font-size: 1rem; }
+.lateral ul { padding-left: 1.1rem; margin: 0; }
+.lateral li { margin-bottom: .4rem; }
+.lateral small { display: block; color: var(--gris); }
+
+.titulo-con-accion { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+
+.resumen { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.resumen div {
+    flex: 1; background: var(--azul-claro); border-radius: 8px; padding: .75rem 1rem; text-align: center;
+}
+.resumen span { display: block; font-size: 1.6rem; font-weight: 700; color: var(--azul-profundo); }
+
+.pie { text-align: center; color: var(--gris); font-size: .85rem; padding: 1rem; }
+
+/* ---------- Tablas y fichas ---------- */
+.tabla { width: 100%; border-collapse: collapse; background: white; margin-bottom: 1.5rem; }
+.tabla th, .tabla td { padding: .6rem .75rem; border-bottom: 1px solid var(--borde); text-align: left; }
+.tabla th { background: var(--azul-claro); font-size: .9rem; }
+
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; }
+.ficha dt { font-weight: 600; color: var(--gris); }
+.ficha dd { margin: 0; }
+
+/* ---------- Formularios y botones ---------- */
+.formulario { display: flex; flex-direction: column; gap: .35rem; }
+.formulario label { font-weight: 600; margin-top: .6rem; }
+.formulario input, .formulario textarea {
+    font: inherit; padding: .5rem .6rem; border: 1px solid var(--borde); border-radius: 6px; width: 100%;
+}
+.formulario button { margin-top: 1rem; align-self: flex-start; }
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.campo-error { border-color: var(--rojo) !important; background: #fdf0f1; }
+.error { color: var(--rojo); font-size: .85rem; margin: 0; }
+
+.boton {
+    display: inline-block; font: inherit; cursor: pointer; text-decoration: none;
+    background: var(--azul); color: white; border: 1px solid var(--azul);
+    padding: .45rem .9rem; border-radius: 6px;
+}
+.boton:hover { filter: brightness(1.1); }
+.boton-secundario { background: transparent; color: inherit; border-color: currentColor; }
+.cabecera .boton-secundario { color: white; }
+.boton-peligro { background: var(--rojo); border-color: var(--rojo); }
+
+.acciones { display: flex; gap: .75rem; margin-top: 1.25rem; }
+.en-linea { display: inline; margin: 0; }
+
+/* ---------- Avisos ---------- */
+.aviso { padding: .6rem .9rem; border-radius: 6px; }
+.aviso-ok { background: #e6f4ec; color: var(--verde); }
+.aviso-error { background: #fdf0f1; color: var(--rojo); }
+.aviso-info { background: var(--azul-claro); color: var(--azul-profundo); }
+.ayuda { color: var(--gris); font-size: .9rem; }

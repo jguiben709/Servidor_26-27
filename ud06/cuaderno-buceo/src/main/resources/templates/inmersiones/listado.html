@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragmentos/layout :: cabeza('Mis inmersiones')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor">
+    <section class="contenido">
+        <div class="titulo-con-accion">
+            <h1>Mis inmersiones</h1>
+            <a th:href="@{/inmersiones/nueva}" class="boton">+ Nueva inmersión</a>
+        </div>
+
+        <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+
+        <div class="resumen" th:unless="${#lists.isEmpty(inmersiones)}">
+            <div><span th:text="${#lists.size(inmersiones)}">0</span> inmersiones</div>
+            <div><span th:text="${#numbers.formatDecimal(profundidadRecord, 1, 1, 'COMMA')} + ' m'">0 m</span> récord de profundidad</div>
+            <div><span th:text="${minutosTotales}">0</span> min bajo el agua</div>
+        </div>
+
+        <table th:unless="${#lists.isEmpty(inmersiones)}" class="tabla">
+            <thead>
+            <tr><th>Fecha</th><th>Punto de buceo</th><th>Prof. máx.</th><th>Duración</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="i : ${inmersiones}">
+                <td th:text="${#temporals.format(i.fecha, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td th:text="${i.puntoBuceo}">Punto</td>
+                <td th:text="${#numbers.formatDecimal(i.profundidadMaxima, 1, 1, 'COMMA')} + ' m'">0 m</td>
+                <td th:text="${i.duracionMinutos} + ' min'">0 min</td>
+                <td><a th:href="@{/inmersiones/{id}(id=${i.id})}">Ver</a></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p th:if="${#lists.isEmpty(inmersiones)}" class="tarjeta">
+            Tu cuaderno está vacío. <a th:href="@{/inmersiones/nueva}">Anota tu primera inmersión</a>.
+        </p>
+
+        <p class="ayuda">
+            Estás viendo solo las inmersiones de <strong sec:authentication="name">usuario</strong>:
+            la consulta filtra por el id del usuario autenticado.
+        </p>
+    </section>
+    <aside th:replace="~{fragmentos/layout :: lateral}"></aside>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

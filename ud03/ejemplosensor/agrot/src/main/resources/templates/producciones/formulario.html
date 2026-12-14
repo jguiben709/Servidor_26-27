@@ -34,8 +34,8 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="parcelaId" class="form-label">Parcela</label>
-                    <select class="form-control" id="parcelaId" name="parcelaId" required>
+                    <label for="parcela" class="form-label">Parcela</label>
+                    <select class="form-control" id="parcela" name="parcela" required>
                         <option value="">Seleccione una parcela</option>
                         <option th:each="parcela : ${parcelas}"
                                 th:value="${parcela.id}"

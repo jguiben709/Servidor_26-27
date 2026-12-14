@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeza('Iniciar sesión')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor estrecho">
+    <section class="tarjeta">
+        <h1>Iniciar sesión</h1>
+
+        <!-- Parámetros que añade Spring Security al redirigir aquí -->
+        <p th:if="${param.error}" class="aviso aviso-error">Usuario o contraseña incorrectos.</p>
+        <p th:if="${param.logout}" class="aviso aviso-ok">Has cerrado sesión.</p>
+        <p th:if="${param.expirada}" class="aviso aviso-info">Tu sesión ha caducado. Vuelve a entrar.</p>
+        <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+
+        <!--
+          El POST /login NO lo atiende ningún controlador nuestro: lo intercepta el
+          UsernamePasswordAuthenticationFilter de Spring Security. Por defecto espera
+          los campos "username" y "password". th:action añade el token CSRF.
+        -->
+        <form th:action="@{/login}" method="post" class="formulario">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" required autofocus autocomplete="username">
+
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+
+            <button type="submit" class="boton">Entrar</button>
+        </form>
+
+        <p class="ayuda">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

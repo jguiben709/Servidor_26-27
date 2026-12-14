@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: cabeza('No encontrado')}"></head>
+<body>
+<header th:replace="~{fragmentos/layout :: cabecera}"></header>
+
+<main class="contenedor estrecho">
+    <section class="tarjeta">
+        <h1>404 · No encontrado</h1>
+        <p>Esa página o esa inmersión no existe en tu cuaderno.</p>
+        <p class="ayuda">Si intentabas abrir la inmersión de otra persona cambiando el número de la URL,
+            el servidor responde igual que si no existiera.</p>
+        <p><a th:href="@{/inmersiones}" class="boton">Volver a mis inmersiones</a></p>
+    </section>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+</body>
+</html>

@@ -27,6 +27,7 @@ public class Produccion {
 
     //Puedo sembrar varios cultivos en una parcela, pero cada producción pertenece a una parcela concreta
     @ManyToOne
+    @NotNull(message = "Hay que seleccionar parcela")
     @JoinColumn(name = "parcela_id")
     private Parcela parcela;
 
