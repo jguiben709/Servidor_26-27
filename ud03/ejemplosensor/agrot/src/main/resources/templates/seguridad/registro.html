@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Panel')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="d-flex">
+    <aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+
+    <main class="app-main flex-grow-1 p-3 p-lg-4">
+
+        <div class="row g-3">
+            <h1>Nuevo usuario</h1>
+            <form th:action="@{/registro}" th:object="${registro}" method="post" class="formulario" novalidate>
+                <label for="username">Nombre de usuario</label>
+                <input type="text" th:field="*{username}" th:errorclass="campo-error" autocomplete="username">
+                <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Error</p>
+
+                <label for="nombre">Nombre completo</label>
+                <input type="text" th:field="*{nombre}" th:errorclass="campo-error" autocomplete="name">
+                <p class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}">Error</p>
+
+                <label for="password">Contraseña</label>
+                <!-- th:field en un password NO repinta el valor: mejor así -->
+                <input type="password" th:field="*{password}" th:errorclass="campo-error" autocomplete="new-password">
+                <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error</p>
+
+                <label for="confirmacion">Repite la contraseña</label>
+                <input type="password" th:field="*{confirmacion}" th:errorclass="campo-error" autocomplete="new-password">
+                <p class="error" th:if="${#fields.hasErrors('confirmacion')}" th:errors="*{confirmacion}">Error</p>
+
+                <button type="submit" class="boton">Crear cuenta</button>
+            </form>
+
+            <p class="ayuda">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+        </div>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
