@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 
 <!-- ===================== HEAD ===================== -->
 <head th:fragment="head(titulo)">
@@ -33,11 +33,11 @@
     <div class="dropdown">
       <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-body dropdown-toggle"
          data-bs-toggle="dropdown" aria-expanded="false">
-        <!-- nombreUsuario y numAlarmas los añade LayoutModelAdvice a todas las vistas -->
-        <span class="avatar"
-              th:text="${nombreUsuario != null ? #strings.toUpperCase(#strings.substring(nombreUsuario,0,1)) : 'U'}">U</span>
-        <span class="d-none d-sm-inline small"
-              th:text="${nombreUsuario ?: 'Usuario'}">Usuario</span>
+
+        <div sec:authorize="isAuthenticated()">
+          Hola, <span sec:authentication="name">usuario</span>
+        </div>
+
       </a>
       <ul class="dropdown-menu dropdown-menu-end">
         <li><a class="dropdown-item" th:href="@{/perfil}" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>

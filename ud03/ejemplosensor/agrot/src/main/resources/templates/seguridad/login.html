@@ -15,9 +15,9 @@
             <h1>Iniciar sesión</h1>
 
             <!-- Parámetros que añade Spring Security al redirigir aquí -->
-            <p th:if="${param.error}" class="aviso aviso-error">Usuario o contraseña incorrectos.</p>
-            <p th:if="${param.logout}" class="aviso aviso-ok">Has cerrado sesión.</p>
-            <p th:if="${param.expirada}" class="aviso aviso-info">Tu sesión ha caducado. Vuelve a entrar.</p>
+            <p th:if="${param.error}" class="text-danger">Usuario o contraseña incorrectos.</p>
+            <p th:if="${param.logout}" class="text-success">Has cerrado sesión.</p>
+            <p th:if="${param.expirada}" class="text-info">Tu sesión ha caducado. Vuelve a entrar.</p>
 
             <form th:action="@{/login}" method="post" class="p-3 border rounded">
                 <div class="mb-3 mt-6">

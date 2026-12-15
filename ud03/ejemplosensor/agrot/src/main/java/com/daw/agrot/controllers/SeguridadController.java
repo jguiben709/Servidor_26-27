@@ -49,7 +49,7 @@ public class SeguridadController {
             errores.rejectValue("username", "duplicado", "Ese nombre de usuario ya está cogido");
         }
         if (errores.hasErrors()) {
-            return "registro";
+            return "seguridad/registro";
         }
 
         usuarioService.registrar(form);
