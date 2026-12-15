@@ -29,23 +29,23 @@ public class RegistroController {
     }
 
     @PostMapping
-    public String registrar(@Valid @ModelAttribute("registro") RegistroForm form,
-                            BindingResult errores,
-                            RedirectAttributes flash) {
-        // Validaciones que dependen de varios campos o de la base de datos
-        if (!errores.hasFieldErrors("confirmacion")
-                && form.getPassword() != null && !form.getPassword().equals(form.getConfirmacion())) {
-            errores.rejectValue("confirmacion", "noCoincide", "Las contraseñas no coinciden");
-        }
-        if (!errores.hasFieldErrors("username") && usuarioService.existe(form.getUsername().trim())) {
-            errores.rejectValue("username", "duplicado", "Ese nombre de usuario ya está cogido");
-        }
-        if (errores.hasErrors()) {
-            return "registro";
-        }
+        public String registrar(@Valid @ModelAttribute("registro") RegistroForm form,
+                                BindingResult errores,
+                                RedirectAttributes flash) {
+            // Validaciones que dependen de varios campos o de la base de datos
+            if (!errores.hasFieldErrors("confirmacion")
+                    && form.getPassword() != null && !form.getPassword().equals(form.getConfirmacion())) {
+                errores.rejectValue("confirmacion", "noCoincide", "Las contraseñas no coinciden");
+            }
+            if (!errores.hasFieldErrors("username") && usuarioService.existe(form.getUsername().trim())) {
+                errores.rejectValue("username", "duplicado", "Ese nombre de usuario ya está cogido");
+            }
+            if (errores.hasErrors()) {
+                return "registro";
+            }
 
-        usuarioService.registrar(form);
-        flash.addFlashAttribute("mensaje", "Cuenta creada. Ya puedes iniciar sesión.");
-        return "redirect:/login";
-    }
+            usuarioService.registrar(form);
+            flash.addFlashAttribute("mensaje", "Cuenta creada. Ya puedes iniciar sesión.");
+            return "redirect:/login";
+        }
 }

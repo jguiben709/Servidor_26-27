@@ -1,9 +1,14 @@
 package com.daw.agrot.controllers;
 
 import com.daw.agrot.dto.RegistroForm;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class SeguridadController {
@@ -22,6 +27,27 @@ public class SeguridadController {
     public String registro(Model model) {
         model.addAttribute("registro", new RegistroForm());
         return "seguridad/registro";
+    }
+
+    @PostMapping("/registro")
+    public String registrar(@Valid @ModelAttribute("registro") RegistroForm form,
+                            BindingResult errores,
+                            RedirectAttributes flash) {
+        // Validaciones que dependen de varios campos o de la base de datos
+        if (!errores.hasFieldErrors("confirmacion")
+                && form.getPassword() != null && !form.getPassword().equals(form.getConfirmacion())) {
+            errores.rejectValue("confirmacion", "noCoincide", "Las contraseñas no coinciden");
+        }
+        if (!errores.hasFieldErrors("username") && usuarioService.existe(form.getUsername().trim())) {
+            errores.rejectValue("username", "duplicado", "Ese nombre de usuario ya está cogido");
+        }
+        if (errores.hasErrors()) {
+            return "registro";
+        }
+
+        usuarioService.registrar(form);
+        flash.addFlashAttribute("mensaje", "Cuenta creada. Ya puedes iniciar sesión.");
+        return "redirect:/login";
     }
 
 
