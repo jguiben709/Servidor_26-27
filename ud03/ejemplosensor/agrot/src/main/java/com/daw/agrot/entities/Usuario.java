@@ -34,10 +34,13 @@ public class Usuario {
     @Column(nullable = false, length = 10)
     private Rol rol = Rol.USER;
 
-
     @Column(nullable = false)
     private LocalDateTime fechaAlta = LocalDateTime.now();
 
-
-
+    public Usuario(String username, String password, String nombre, Rol rol) {
+        this.username = username;
+        this.password = password;
+        this.nombre = nombre;
+        this.rol = rol;
+    }
 }
