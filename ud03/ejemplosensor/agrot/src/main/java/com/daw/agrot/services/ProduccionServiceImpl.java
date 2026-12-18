@@ -3,9 +3,12 @@ package com.daw.agrot.services;
 import com.daw.agrot.entities.Produccion;
 import com.daw.agrot.exceptions.RecursoNoEncontradoException;
 import com.daw.agrot.repositories.ProduccionRepository;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class ProduccionServiceImpl implements ProduccionService {
@@ -28,10 +31,16 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
-    public Produccion getProduccionById(Long id) {
-        return produccionRepository.findById(id)
+    @Transactional(readOnly = true)
+    public Produccion getProduccionById(Long id, Long userId) {
+        Produccion produccion = produccionRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
                         "Producción con id " + id + " no encontrada"));
+        if (produccion.getParcela() == null || produccion.getParcela().getUsuario() == null
+                || userId == null || !Objects.equals(produccion.getParcela().getUsuario().getId(), userId)) {
+            throw new AccessDeniedException("No tienes permiso para acceder a esta producción");
+        }
+        return produccion;
     }
 
     @Override

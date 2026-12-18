@@ -2,6 +2,8 @@ package com.daw.agrot.controllers;
 
 import com.daw.agrot.dto.RegistroForm;
 import com.daw.agrot.services.UsuarioService;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,6 +11,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -25,8 +28,10 @@ public class SeguridadController {
         return "seguridad/login";
     }
 
-    @GetMapping("/acceso-denegado")
-    public String accesoDenegado() {
+    @RequestMapping("/acceso-denegado")
+    public String accesoDenegado(HttpServletRequest request, Model model) {
+        String rutaOriginal = (String) request.getAttribute(RequestDispatcher.FORWARD_REQUEST_URI);
+        model.addAttribute("path", rutaOriginal != null ? rutaOriginal : request.getRequestURI());
         return "seguridad/acceso-denegado";
     }
 

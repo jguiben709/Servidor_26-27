@@ -36,8 +36,9 @@ public class ProduccionController {
     }
 
     @GetMapping("/{id}")
-    public String getProduccionById(@PathVariable Long id, Model model) {
-        model.addAttribute("produccion", produccionService.getProduccionById(id));
+    public String getProduccionById(@PathVariable Long id, Model model,
+                                    @AuthenticationPrincipal UsuarioPrincipal usuario) {
+        model.addAttribute("produccion", produccionService.getProduccionById(id, usuario.getId()));
         return "producciones/detalle";
     }
 
