@@ -40,10 +40,13 @@ public class Parcela {
 
     @OneToMany(mappedBy = "parcela", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Produccion> producciones = new ArrayList<>();
-    ;
 
     @OneToMany(mappedBy = "parcela", cascade = CascadeType.ALL)
     private List<ParcelaTrabajador> parcelasTrabajador = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     public void addProduccion(Produccion producccion) {
         producciones.add(producccion); //No hace la foreignkey

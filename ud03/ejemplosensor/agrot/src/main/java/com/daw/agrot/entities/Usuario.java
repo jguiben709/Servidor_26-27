@@ -37,10 +37,23 @@ public class Usuario {
     @Column(nullable = false)
     private LocalDateTime fechaAlta = LocalDateTime.now();
 
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Parcela> parcelas = new ArrayList<>();
+
     public Usuario(String username, String password, String nombre, Rol rol) {
         this.username = username;
         this.password = password;
         this.nombre = nombre;
         this.rol = rol;
+    }
+
+    public void anadirParcela(Parcela parcela) {
+        parcelas.add(parcela);
+        parcela.setUsuario(this);
+    }
+
+    public void eliminarParcela(Parcela parcela) {
+        parcelas.remove(parcela);
+        parcela.setUsuario(null);
     }
 }
