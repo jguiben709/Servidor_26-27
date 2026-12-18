@@ -8,9 +8,9 @@ import java.util.List;
 public interface ParcelaService {
 
     List<Parcela> getAllParcels();
-    List<Parcela> getAllParcelsByNameAndTipo(String name, String tipo);
+    List<Parcela> getAllParcelsByNameAndTipo(String name, String tipo, Long userId);
     Parcela getParcelById(Long id);
-    void saveParcel(Parcela parcela);
+    void saveParcel(Parcela parcela, Long userId);
     void deleteParcelById(Long id);
     double superficieTotal();
     void asignarTrabajadorToParcela(Long id, Long trabajadorId, String fechaInicio);

@@ -1,13 +1,12 @@
 package com.daw.agrot.services;
 
-import com.daw.agrot.entities.Parcela;
-import com.daw.agrot.entities.ParcelaTrabajador;
-import com.daw.agrot.entities.TipoCultivo;
-import com.daw.agrot.entities.Trabajador;
+import com.daw.agrot.entities.*;
 import com.daw.agrot.exceptions.RecursoNoEncontradoException;
 import com.daw.agrot.repositories.ParcelaRepository;
 import com.daw.agrot.repositories.ParcelaTrabajadorRepository;
 import com.daw.agrot.repositories.TrabajadorRepository;
+import com.daw.agrot.repositories.UsuarioRepository;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -22,11 +21,13 @@ public class ParcelaServiceImpl implements ParcelaService {
     private final ParcelaRepository parcelaRepository;
     private final TrabajadorRepository trabajadorRepository;
     private final ParcelaTrabajadorRepository parcelaTrabajadorRepository;
+    private final UsuarioRepository usuarioRepository;
 
-    public ParcelaServiceImpl(ParcelaRepository parcelaRepository, TrabajadorRepository trabajadorRepository, ParcelaTrabajadorRepository parcelaTrabajadorRepository) {
+    public ParcelaServiceImpl(ParcelaRepository parcelaRepository, TrabajadorRepository trabajadorRepository, ParcelaTrabajadorRepository parcelaTrabajadorRepository, UsuarioRepository usuarioRepository) {
         this.parcelaRepository = parcelaRepository;
         this.trabajadorRepository = trabajadorRepository;
         this.parcelaTrabajadorRepository = parcelaTrabajadorRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
 
@@ -36,11 +37,11 @@ public class ParcelaServiceImpl implements ParcelaService {
     }
 
     @Override
-    public List<Parcela> getAllParcelsByNameAndTipo(String name, String tipo) {
+    public List<Parcela> getAllParcelsByNameAndTipo(String name, String tipo, Long userId) {
         if (tipo.equals("TODOS")) {
-            return parcelaRepository.findAllByNameContainingIgnoreCase(name);
+            return parcelaRepository.findAllByNameContainingIgnoreCaseAndUsuarioId(name, userId);
         } else {
-            return parcelaRepository.findAllByNameContainingIgnoreCaseAndTipoEquals(name, TipoCultivo.valueOf(tipo));
+            return parcelaRepository.findAllByNameContainingIgnoreCaseAndTipoEqualsAndUsuarioId(name, TipoCultivo.valueOf(tipo), userId);
         }
     }
 
@@ -52,8 +53,18 @@ public class ParcelaServiceImpl implements ParcelaService {
                                 id + " no encontrada"));
     }
 
+    @Transactional
     @Override
-    public void saveParcel(Parcela parcela) {
+    public void saveParcel(Parcela parcela, Long userId) {
+        // Obtenemos el usuario por su ID y lanzamos una excepción si no se encuentra
+        Usuario usuario = usuarioRepository.findById(userId).orElseThrow(() ->
+                new RecursoNoEncontradoException("Usuario con id " +
+                        userId + " no encontrado"));
+
+        //A la parcela le asignamos el usuario y añadimos la parcela a la lista de parcelas del usuario
+        parcela.setUsuario(usuario);
+        usuario.anadirParcela(parcela);
+
         parcelaRepository.save(parcela);
     }
 

@@ -1,14 +1,14 @@
 package com.daw.agrot.controllers;
 
 
-import com.daw.agrot.entities.Parcela;
-import com.daw.agrot.entities.Sensor;
-import com.daw.agrot.entities.TipoCultivo;
-import com.daw.agrot.entities.TipoSensor;
+import com.daw.agrot.entities.*;
+import com.daw.agrot.security.UsuarioPrincipal;
 import com.daw.agrot.services.ParcelaService;
 import com.daw.agrot.services.SensorService;
 import com.daw.agrot.services.TrabajadorService;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,11 +28,12 @@ public class ParcelaController {
 
     @GetMapping
     public String getAllParcels(@RequestParam (required = false) String q,
-                                @RequestParam(required = false) String tipo, Model model) {
+                                @RequestParam(required = false) String tipo, Model model,
+                                @AuthenticationPrincipal UsuarioPrincipal usuario) {
         if (q == null) q = "";
         if (tipo == null) tipo = "TODOS";
 
-        var parcelas = parcelaService.getAllParcelsByNameAndTipo(q, tipo);
+        var parcelas = parcelaService.getAllParcelsByNameAndTipo(q, tipo, usuario.getId());
         model.addAttribute("parcelas", parcelas);
         var tipos = TipoCultivo.values();
         model.addAttribute("tipos", tipos);
@@ -48,12 +49,13 @@ public class ParcelaController {
      * @return
      */
     @GetMapping("/find")
-    public String findAsinc(@RequestParam (required = false) String q, Model model) {
+    public String findAsinc(@RequestParam (required = false) String q, Model model,
+                            @AuthenticationPrincipal UsuarioPrincipal usuario) {
 
         if (q == null) q = "";
         var tipo = "TODOS";
 
-        var parcels = parcelaService.getAllParcelsByNameAndTipo(q, tipo);
+        var parcels = parcelaService.getAllParcelsByNameAndTipo(q, tipo, usuario.getId());
         model.addAttribute("parcelas", parcels);
         return "parcelas/lista :: tabla-parcelas";
     }
@@ -86,13 +88,18 @@ public class ParcelaController {
     }
 
     @PostMapping()
-    public String saveParcela(@Valid Parcela parcela, BindingResult errors, Model model) {
+    @Transactional
+    public String saveParcela(@Valid Parcela parcela, BindingResult errors,
+                              Model model, @AuthenticationPrincipal UsuarioPrincipal user) {
+
         if (errors.hasErrors()) {
             model.addAttribute("tipos", TipoCultivo.values());
             return "parcelas/formulario";
         }
 
-        parcelaService.saveParcel(parcela);
+        //El servicio se encarga de guardar la parcela y asignarla al usuario logueado
+        parcelaService.saveParcel(parcela, user.getId());
+
         return "redirect:/parcels";
     }
 
