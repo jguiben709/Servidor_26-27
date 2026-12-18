@@ -30,8 +30,8 @@ public class ProduccionController {
     }
 
     @GetMapping
-    public String getAllProducciones(Model model) {
-        model.addAttribute("producciones", produccionService.getAllProducciones());
+    public String getAllProducciones(Model model, @AuthenticationPrincipal UsuarioPrincipal usuario) {
+        model.addAttribute("producciones", produccionService.getAllProducciones(usuario.getId()));
         return "producciones/lista";
     }
 

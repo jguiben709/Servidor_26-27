@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface ProduccionService {
     List<Produccion> getAllProducciones();
+    List<Produccion> getAllProducciones(Long userId);
     Produccion getProduccionById(Long id);
     void saveProduccion(Produccion produccion);
     void deleteProduccionById(Long id);

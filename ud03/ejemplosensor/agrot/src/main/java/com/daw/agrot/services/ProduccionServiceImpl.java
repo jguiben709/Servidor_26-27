@@ -22,6 +22,12 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
+    public List<Produccion> getAllProducciones(Long userId) {
+        // Implementación para obtener todas las producciones de parcelas de un usuario específico
+        return produccionRepository.findAllByParcelaUsuarioId(userId);
+    }
+
+    @Override
     public Produccion getProduccionById(Long id) {
         return produccionRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException(
