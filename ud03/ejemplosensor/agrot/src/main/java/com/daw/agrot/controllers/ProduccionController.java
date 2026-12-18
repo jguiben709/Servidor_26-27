@@ -2,9 +2,11 @@ package com.daw.agrot.controllers;
 
 import com.daw.agrot.entities.Calidad;
 import com.daw.agrot.entities.Produccion;
+import com.daw.agrot.security.UsuarioPrincipal;
 import com.daw.agrot.services.ParcelaService;
 import com.daw.agrot.services.ProduccionService;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -40,10 +42,10 @@ public class ProduccionController {
     }
 
     @GetMapping("/new")
-    public String newProduccion(Model model) {
+    public String newProduccion(Model model, @AuthenticationPrincipal UsuarioPrincipal user) {
         model.addAttribute("produccion", new Produccion());
         model.addAttribute("calidades", Calidad.values());
-        model.addAttribute("parcelas", parcelaService.getAllParcels());
+        model.addAttribute("parcelas", parcelaService.getAllParcels(user.getId()));
         return "producciones/formulario";
     }
 

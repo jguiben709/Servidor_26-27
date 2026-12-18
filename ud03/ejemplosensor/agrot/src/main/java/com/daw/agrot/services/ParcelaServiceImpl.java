@@ -9,6 +9,8 @@ import com.daw.agrot.repositories.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,10 +32,19 @@ public class ParcelaServiceImpl implements ParcelaService {
         this.usuarioRepository = usuarioRepository;
     }
 
+    //Comprobar si el usuario autenticado es propietario de la parcela
+    public boolean esPropietario(Long parcelaId, Authentication auth) {
+        return parcelaRepository.existsByIdAndUsuarioUsername(parcelaId, auth.getName());
+    }
 
     @Override
     public List<Parcela> getAllParcels() {
         return parcelaRepository.findAll();
+    }
+
+    @Override
+    public List<Parcela> getAllParcels(Long userId) {
+        return parcelaRepository.findAllByUsuarioId(userId);
     }
 
     @Override
@@ -46,6 +57,7 @@ public class ParcelaServiceImpl implements ParcelaService {
     }
 
     @Override
+    @PreAuthorize("@parcelaServiceImpl.esPropietario(#id, authentication)")
     public Parcela getParcelById(Long id) {
         return parcelaRepository.findById(id)
                 .orElseThrow(() ->
@@ -69,6 +81,7 @@ public class ParcelaServiceImpl implements ParcelaService {
     }
 
     @Override
+    @PreAuthorize("@parcelaServiceImpl.esPropietario(#id, authentication)")
     public void deleteParcelById(Long id) {
         parcelaRepository.deleteById(id);
     }

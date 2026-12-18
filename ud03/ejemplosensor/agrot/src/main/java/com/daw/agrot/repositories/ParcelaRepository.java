@@ -14,6 +14,8 @@ public interface ParcelaRepository extends JpaRepository<Parcela, Long> {
     public List<Parcela> findAllByNameContainingIgnoreCaseAndUsuarioId(String name, Long userId);
     public List<Parcela> findAllByNameContainingIgnoreCaseAndTipoEqualsAndUsuarioId(String name,
                                          TipoCultivo tipo, Long userId);
+    public List<Parcela> findAllByUsuarioId(Long userId);
 
-
+    public boolean existsByIdAndUsuarioId(Long parcelaId, Long userId);
+    public boolean existsByIdAndUsuarioUsername(Long id, String usuarioUsername);
 }
